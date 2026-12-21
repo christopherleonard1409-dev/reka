@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="id" data-era="2036">
+<head>
+  <meta charset="UTF-8" />
+  <script>document.documentElement.classList.add('js');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="REKA: simulasi interaktif untuk melihat dampak kebiasaan pelajar bagi Indonesia, dari 2026 sampai 2036." />
+  <meta name="reka-url" content="" />
+  <meta name="theme-color" content="#081838" />
+  <meta property="og:title" content="REKA — Inovasi untuk Hari Esok yang Lebih Baik" />
+  <meta property="og:description" content="Simulasi dampak, kalkulator dampak sekolah, dan Paspor Aksi dengan kode QR." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/logo-reka.png" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <title>REKA - Inovasi untuk Hari Esok yang Lebih Baik</title>
+
+  <link rel="stylesheet" href="shared/variables.css" />
+  <link rel="stylesheet" href="shared/base.css" />
+  <link rel="stylesheet" href="shared/buttons.css" />
+
+  <link rel="stylesheet" href="01-navbar/navbar.css" />
+  <link rel="stylesheet" href="02-hero/hero.css" />
+  <link rel="stylesheet" href="03-simulator/simulator.css" />
+  <link rel="stylesheet" href="04-bandingkan-kota/scrubber.css" />
+  <link rel="stylesheet" href="05-kalkulator-sekolah/skala.css" />
+  <link rel="stylesheet" href="06-pilar-aksi/pilar.css" />
+  <link rel="stylesheet" href="07-peta-jalan/roadmap.css" />
+  <link rel="stylesheet" href="08-kartu-komitmen/komitmen.css" />
+  <link rel="stylesheet" href="09-footer/footer.css" />
+  <link rel="stylesheet" href="10-metodologi/metode.css" />
+  <link rel="stylesheet" href="shared/mobile.css" />
+  <link rel="stylesheet" href="shared/reference-theme.css" />
+  <link rel="stylesheet" href="shared/final-polish.css" />
+  <link rel="stylesheet" href="shared/experience-polish.css" />
+  <link rel="stylesheet" href="shared/maximal-sections.css" />
+  <link rel="stylesheet" href="shared/year-aware-scenes.css" />
+  <link rel="stylesheet" href="shared/illustrated-pages.css" />
+  <link rel="stylesheet" href="shared/reference-match-finish.css" />
+  <link rel="stylesheet" href="shared/dynamic-simulation.css" />
+  <link rel="stylesheet" href="shared/layout-collision-fix.css" />
+  <link rel="stylesheet" href="shared/cleanup-revision.css" />
+  <link rel="stylesheet" href="shared/user-image-layout.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <noscript><p style="padding:1rem;font-family:sans-serif">REKA membutuhkan JavaScript agar simulasinya dapat berjalan.</p></noscript>
+
+  <div class="progress-track" aria-hidden="true">
+    <div id="scroll-progress" class="progress-fill"></div>
+  </div>
+
+  <header class="navbar-wrap">
+    <nav class="navbar" aria-label="Navigasi Utama">
+      <a href="#hero" class="brand" data-sfx="click">
+        <img class="brand-logo" src="assets/logo-reka.png" alt="REKA, Rancang Hari Esok Lewat Kebiasaan Kecil" width="102" height="58" />
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#simulator" data-sfx="click">Lab Simulasi</a>
+        <a href="#skala-sekolah" data-sfx="click">Dampak Sekolah</a>
+        <a href="#pilar" data-sfx="click">6 Pilar Aksi</a>
+        <a href="#eksplorasi" data-sfx="click">Bandingkan Kota</a>
+        <a href="#peta-jalan" data-sfx="click">Peta Jalan & Kuis</a>
+        <a href="#komitmen" data-sfx="click">Paspor Aksi</a>
+      </div>
+
+      <div class="nav-controls">
+        <div class="morph-switcher" id="mode-switcher" role="group" aria-label="Pilih Era Simulasi">
+          <div class="morph-thumb" id="morph-thumb"></div>
+          <button type="button" class="mode-btn" data-era="2026" aria-pressed="false">2026</button>
+          <button type="button" class="mode-btn active" data-era="2036" aria-pressed="true">2036</button>
+        </div>
+
+        <button type="button" id="audio-toggle" class="btn-icon-tactile" title="Suara Efek Tombol">
+          <span id="audio-icon"></span>
+          <span id="audio-label" class="hide-mobile">SFX</span>
+        </button>
+
+        <button type="button" id="menu-toggle" class="btn-icon-tactile show-mobile" aria-label="Buka Menu" aria-expanded="false" aria-controls="nav-links"><svg class="ico-menu" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="hero" class="section hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="tag-pill" id="hero-tag-pill">
+            <span class="dot-live" id="hero-dot"></span>
+            <span id="era-status-text">KOTA HIJAU INDONESIA</span>
+          </div>
+          <h1 class="hero-title" id="hero-title-main">
+            <span class="hero-title-line">Rancang Hari<br>Esok Lewat</span>
+            <button type="button" id="word-rotator" class="word-rotator-btn" title="Klik untuk ganti fokus">Kota Hijau 2036 ↻</button>
+          </h1>
+          <p class="hero-desc" id="hero-desc">Selamat datang di tahun 2036! Indonesia kini makin hijau, kota-kotanya lebih bersih, memiliki energi sendiri, dan tetap terjaga untuk generasi mendatang.</p>
+          <div class="hero-cta-row">
+            <a href="#simulator" class="btn-tactile btn-primary btn-magnetic" data-sfx="click"><span>Mulai Eksplorasi</span><span>→</span></a>
+            <button type="button" id="hero-era-jump-btn" class="btn-tactile btn-secondary btn-magnetic"><span>Lihat Dampak</span><span>→</span></button>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-chip">
+              <span class="metric-icon" aria-hidden="true">💡</span>
+              <span class="metric-tag" id="metric-tag-1">Energi Bersih</span>
+              <span class="mono-num" id="hero-metric-1">95%</span>
+              <span class="metric-label" id="hero-label-1">Energi Bersih</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-icon" aria-hidden="true">♻️</span>
+              <span class="metric-tag" id="metric-tag-2">Pengelolaan Sampah</span>
+              <span class="mono-num" id="hero-metric-2">100%</span>
+              <span class="metric-label" id="hero-label-2">Pengelolaan Sampah</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-icon" aria-hidden="true">🍃</span>
+              <span class="metric-tag" id="metric-tag-3">Kualitas Udara</span>
+              <span class="mono-num" id="hero-metric-3">18 AQI</span>
+              <span class="metric-label" id="hero-label-3">Udara Sehat</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="simulator" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-tag">Lab simulasi</span>
+          <h2></h2>
+          <h3>Geser keempat pengaturan kebiasaan harian di bawah ini atau pilih salah satu pilihan cepat, lalu lihat kota di atas ikut berubah secara langsung.</h3>
+        </div>
+
+        <div class="preset-bar">
+          <span class="mono-tag" style="margin:0;">Pilihan cepat</span>
+          <button type="button" class="btn-tactile btn-secondary btn-sm" data-preset="boros" data-sfx="click"> Gaya Boros</button>
+          <button type="button" class="btn-tactile btn-secondary btn-sm" data-preset="rata2" data-sfx="click"> Pelajar 2026</button>
+          <button type="button" class="btn-tactile btn-secondary btn-sm" data-preset="adiwiyata" data-sfx="click"> Sekolah Hijau</button>
+          <button type="button" class="btn-tactile btn-accent btn-sm" data-preset="2036" data-sfx="click"> Target 2036: Emisi Nol</button>
+        </div>
+
+        <div class="simulator-layout">
+          <div class="sim-stage-card">
+            <div class="sim-hud-top">
+              <div class="hud-badge">
+                <span>Skor lingkungan</span>
+                <strong id="stat-score" class="mono-num">52/100</strong>
+              </div>
+              <span id="score-badge" class="status-pill">Mulai menghijau</span>
+              <div class="score-meter" aria-hidden="true"><i></i></div>
+            </div>
+
+            <div class="sim-scene-heading">
+              <div>
+                <span class="sim-scene-eyebrow">PRATINJAU KOTA</span>
+                <strong>Kota yang berubah mengikuti pilihanmu</strong>
+              </div>
+              <div class="sim-scene-tools">
+                <span id="sim-era-chip" class="sim-era-chip" data-era="2036">MODE 2036</span>
+                <span class="sim-live-indicator"><i></i> LANGSUNG</span>
+              </div>
+            </div>
+            <div id="sim-scene-frame" class="sim-scene-frame" data-era="2036">
+              <img id="sim-city-image" class="sim-city-image" src="assets/city-2026-scene.webp" alt="Kota tahun 2026 dengan lalu lintas padat dan sungai perkotaan" />
+              <div class="sim-image-caption" aria-live="polite">
+                <strong id="sim-image-state">Kota menuju lebih hijau</strong>
+              </div>
+            </div>
+            <div class="sim-impact-overlay" aria-label="Perubahan visual dari pilihan simulasi">
+              <div class="sim-impact-card" data-sim-impact="transport" data-level="2">
+                <img src="assets/pilar-mobilitas.webp" alt="" loading="lazy">
+                <span><b>Transportasi</b><small id="sim-impact-transport">Motor Pribadi</small></span>
+              </div>
+              <div class="sim-impact-card" data-sim-impact="energy" data-level="2">
+                <img src="assets/pilar-energi.webp" alt="" loading="lazy">
+                <span><b>Energi</b><small id="sim-impact-energy">Standar Rumah</small></span>
+              </div>
+              <div class="sim-impact-card" data-sim-impact="plastic" data-level="2">
+                <img src="assets/pilar-bank-sampah.webp" alt="" loading="lazy">
+                <span><b>Sampah</b><small id="sim-impact-plastic">Kadang Tumbler</small></span>
+              </div>
+              <div class="sim-impact-card" data-sim-impact="food" data-level="3">
+                <img src="assets/pilar-kompos.webp" alt="" loading="lazy">
+                <span><b>Makanan</b><small id="sim-impact-food">Habiskan Porsi</small></span>
+              </div>
+            </div>
+            <div class="sim-scene-foot">
+              <span> <span id="sim-scene-description">Kota berubah mengikuti pilihan transportasi, energi, dan pengelolaan sampah.</span></span>
+              <span id="sim-scene-era">TAMPILAN 2036</span>
+            </div>
+
+            <div class="sim-results-bar">
+              <div class="result-box">
+                <span class="result-label">CO₂ dikurangi / tahun</span>
+                <strong id="stat-co2" class="mono-num">420 kg CO₂</strong>
+                <span id="stat-trees-eq" class="result-sub">Setara serapan 19 pohon / tahun</span>
+              </div>
+              <div class="result-box">
+                <span class="result-label">Plastik dihindari / tahun</span>
+                <strong id="stat-plastic" class="mono-num">14,5 kg</strong>
+                <span id="stat-bottles-eq" class="result-sub">Setara 725 botol 600 ml</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-controls-card">
+            <div class="sim-controls-heading">
+              <span class="sim-controls-kicker">ATUR KEBIASAAN</span>
+              <h3>Mulai dari pilihan sehari-hari</h3>
+              <p>Geser tiap pengaturan. Skor dan kondisi kota akan ikut berubah.</p>
+            </div>
+            <div class="sim-control-grid">
+              <div class="control-group image-control-card">
+  <div class="control-card-image"><img src="assets/pilar-mobilitas.webp" alt="Sepeda sebagai transportasi ramah lingkungan ke sekolah" loading="lazy"></div>
+  <div class="control-main">
+              <div class="control-label-row">
+                <label for="slider-transport">1. Cara ke Sekolah</label>
+                <span id="val-transport" class="mono-pill">Motor Pribadi</span>
+              </div>
+              <input type="range" id="slider-transport" class="tactile-slider" min="1" max="4" value="2" />
+              <div class="slider-ticks">
+                <span>Mobil</span><span>Motor</span><span>Angkutan</span><span>Sepeda/Jalan</span>
+              </div>
+            </div>
+</div>
+
+            <div class="control-group image-control-card">
+  <div class="control-card-image"><img src="assets/pilar-bank-sampah.webp" alt="Bank sampah digital dan pengumpulan sampah terpilah" loading="lazy"></div>
+  <div class="control-main">
+              <div class="control-label-row">
+                <label for="slider-plastic">2. Wadah Makan & Minum</label>
+                <span id="val-plastic" class="mono-pill">Kadang Tumbler</span>
+              </div>
+              <input type="range" id="slider-plastic" class="tactile-slider" min="1" max="4" value="2" />
+              <div class="slider-ticks">
+                <span>Sekali Pakai</span><span>Campur</span><span>Bawa Botol</span><span>100% Guna Ulang</span>
+              </div>
+            </div>
+</div>
+
+            <div class="control-group image-control-card">
+  <div class="control-card-image"><img src="assets/pilar-energi.webp" alt="Panel surya untuk energi terbarukan" loading="lazy"></div>
+  <div class="control-main">
+              <div class="control-label-row">
+                <label for="slider-energy">3. Hemat Listrik & Gadget</label>
+                <span id="val-energy" class="mono-pill">Standar Rumah</span>
+              </div>
+              <input type="range" id="slider-energy" class="tactile-slider" min="1" max="4" value="2" />
+              <div class="slider-ticks">
+                <span>Boros Listrik</span><span>Standar</span><span>Hemat Listrik</span><span>Panel Surya</span>
+              </div>
+            </div>
+</div>
+
+            <div class="control-group image-control-card">
+  <div class="control-card-image"><img src="assets/pilar-kompos.webp" alt="Pengolahan sampah organik menjadi kompos" loading="lazy"></div>
+  <div class="control-main">
+              <div class="control-label-row">
+                <label for="slider-food">4. Mengurus Sisa Makanan</label>
+                <span id="val-food" class="mono-pill">Habiskan Porsi</span>
+              </div>
+              <input type="range" id="slider-food" class="tactile-slider" min="1" max="4" value="3" />
+              <div class="slider-ticks">
+                <span>Sering Sisa</span><span>Kadang Sisa</span><span>Habis</span><span>Kompos Aktif</span>
+              </div>
+            </div>
+</div>
+
+            </div>
+
+            <button type="button" id="preset-max-btn" class="btn-tactile btn-accent btn-full btn-magnetic" data-sfx="click">
+               Coba Skenario Terbaik 2036
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skala-sekolah" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-tag">Dampak sekolah</span>
+          <h2>Satu Kebiasaan Kecil × Satu Sekolah = Perubahan Nyata</h2>
+          <p>Kebiasaan kecil jadi besar kalau dilakukan bersama. Geser jumlah siswa di sekolahmu untuk memperkirakan dampak selama <strong>1 tahun</strong> dan total sampai <strong>2036 (10 tahun)</strong>.</p>
+        </div>
+
+        <div class="scale-card">
+          <div class="scale-slider-header">
+            <div>
+              <label for="school-size-slider" class="scale-title">Jumlah Pelajar yang Terlibat di Sekolah:</label>
+              <p class="scale-sub">Otomatis mengikuti pengaturan kebiasaan yang kamu pilih di Lab Simulasi.</p>
+            </div>
+            <div class="scale-count-badge">
+              <strong id="school-size-val" class="mono-num">600</strong>
+              <span>SISWA</span>
+            </div>
+          </div>
+
+          <input type="range" id="school-size-slider" class="tactile-slider" min="100" max="1500" step="50" value="600" />
+          <div class="slider-ticks">
+            <span>100 Siswa (1 Angkatan)</span>
+            <span>600 Siswa (1 Sekolah)</span>
+            <span>1.000 Siswa</span>
+            <span>1.500 Siswa (Sekolah Besar)</span>
+          </div>
+
+          <div class="scale-metrics-grid">
+            <div class="scale-box">
+              <span class="mono-tag">CO₂ dikurangi (10 tahun)</span>
+              <strong id="scale-co2-10y" class="mono-num">2.520 Ton</strong>
+              <span id="scale-co2-1y" class="scale-note">252 Ton CO₂ / tahun</span>
+            </div>
+            <div class="scale-box">
+              <span class="mono-tag">Hemat listrik per tahun</span>
+              <strong id="scale-rupiah-1y" class="mono-num">Rp 268 Juta</strong>
+              <span id="scale-kwh-1y" class="scale-note">186.000 kWh listrik dihemat</span>
+            </div>
+            <div class="scale-box">
+              <span class="mono-tag">Sampah plastik dihindari</span>
+              <strong id="scale-plastic-10y" class="mono-num">87,0 Ton</strong>
+              <span id="scale-plastic-1y" class="scale-note">8.700 kg / tahun tak masuk TPA</span>
+            </div>
+            <div class="scale-box">
+              <span class="mono-tag">Setara hutan kota</span>
+              <strong id="scale-forest-area" class="mono-num">11.450 m²</strong>
+              <span class="scale-note">Luas hutan penyerap CO₂ yang sama</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pilar" class="section section-alt" data-spine>
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-tag">Enam pilar</span>
+          <h2 id="pilar-heading">6 Pilar Aksi Pelajar: Tantangan 2026 & Target 2036</h2>
+          <p>Klik kartu untuk melihat detail aksi dan faktanya, lalu pilih aksi yang siap dijalankan di sekolahmu untuk menaikkan <strong>Kesiapan Sekolah</strong>.</p>
+        </div>
+
+        <div class="pilar-dashboard-bar">
+          <div class="pilar-filters" role="group" aria-label="Filter Kategori Pilar">
+            <button type="button" class="filter-chip active" data-filter="all" data-sfx="click">Semua (6)</button>
+            <button type="button" class="filter-chip" data-filter="sirkular" data-sfx="click"> Sampah & Air</button>
+            <button type="button" class="filter-chip" data-filter="energi" data-sfx="click"> Energi & Digital</button>
+          </div>
+
+          <div class="readiness-meter-box">
+            <span class="mono-tag" style="margin:0;">Kesiapan sekolah:</span>
+            <div class="meter-track">
+              <div id="pilar-meter-fill" class="meter-fill" style="width: 33%;"></div>
+            </div>
+            <strong id="pilar-score-text" class="mono-num">33%</strong>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-flip-card" data-category="sirkular" tabindex="0">
+            <div class="bento-inner">
+              <div class="bento-front bg-cream">
+                <div class="pilar-cover">
+                  <img src="assets/pilar-bank-sampah.webp" alt="Layanan bank sampah digital dengan aplikasi dan pengumpulan sampah terpilah" loading="lazy" />
+                  <div class="card-top-row">
+                    <span class="mono-tag">Pilar 1 · Sampah</span>
+                    <span class="pilar-status-badge selected" id="pilar-badge-1">Siap dijalankan</span>
+                  </div>
+                </div>
+                <div class="pilar-body">
+                  <h3>Bank Sampah Digital QR</h3>
+                  <p>Sekitar 60% sampah kertas & plastik sekolah tercampur dan masuk TPA. Solusi: pilah, kumpulkan poin QR.</p>
+                </div>
+                <div class="card-bottom-row">
+                  <span class="flip-hint">Balik Kartu ↻</span>
+                  <button type="button" class="adopt-btn active" data-pilar-idx="1">Terpilih</button>
+                </div>
+              </div>
+              <div class="bento-back bg-green">
+                <div>
+                  <span class="mono-tag">Rencana pelaksanaan</span>
+                  <h4>Target 2036: 95% Daur Ulang</h4>
+                  <ul class="back-list">
+                    <li><strong>Fakta:</strong> 1 kelas menghasilkan sekitar 3,2 kg sampah kertas & kemasan tiap minggu.</li>
+                    <li><strong>Langkah:</strong> Tong sampah 3 warna + tabungan poin di koperasi sekolah lewat QR.</li>
+                  </ul>
+                </div>
+                <div class="card-bottom-row">
+                  <span class="flip-hint">Kembali ↺</span>
+                  <span class="mono-num">+17% kesiapan</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-flip-card" data-category="energi" tabindex="0">
+            <div class="bento-inner">
+              <div class="bento-front bg-cream">
+                <div class="pilar-cover">
+                  <img src="assets/pilar-energi.webp" alt="Panel surya terpasang di atap bangunan untuk menghasilkan energi bersih" loading="lazy" />
+                  <div class="card-top-row">
+                    <span class="mono-tag">Pilar 2 · Energi</span>
+                    <span class="pilar-status-badge selected" id="pilar-badge-2">Siap dijalankan</span>
+                  </div>
+                </div>
+                <div class="pilar-body">
+                  <h3>Panel Surya Mini & Cek Listrik</h3>
+                  <p>Hemat listrik AC & proyektor kelas, dan pasang panel surya (pengubah sinar matahari jadi listrik) di atap.</p>
+                </div>
+                <div class="card-bottom-row">
+                  <span class="flip-hint">Balik Kartu ↻</span>
+                  <button type="button" class="adopt-btn active" data-pilar-idx="2">Terpilih</button>
+                </div>
+              </div>
+              <div class="bento-back bg-terracotta">
+                <div>
+                  <span class="mono-tag">Rencana pelaksanaan</span>
+                  <h4>Target 2036: Lab Tenaga Surya</h4>
+                  <ul class="back-list">
+                    <li><strong>Fakta:</strong> Tiap 1 m² di Indonesia menerima sekitar 4,8 kWh energi matahari per hari.</li>
+                    <li><strong>Langkah:</strong> Piket matikan listrik 15 menit sebelum pulang + panel surya 3 kWp.</li>
+                  </ul>
+                </div>
+                <div class="card-bottom-row">
+                  <span class="flip-hint">Kembali ↺</span>
+                  <span class="mono-num">+17% kesiapan</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-flip-card" data-category="sirkular" tabindex="0">
+            <div class="bento-inner">
+              <div class="bento-front bg-cream">
+                <div class="pilar-cover">
+                  <img src="assets/pilar-kompos.webp" alt="Kegiatan pengolahan sampah organik menjadi kompos" loading="lazy" />
+                  <div class="card-top-row">
+                    <span class="mono-tag">Pilar 3 · Kantin</span>
+                    <span class="pilar-status-badge" id="pilar-badge-3">Belum dipilih</span>
+                  </div>
+                </div>
+                <div class="pilar-body">
+                  <h3>Kompos & Biopori Kantin</h3>
+                  <p>Sisa makanan kantin jadi kompos (pupuk alami) supaya tak melepas gas metana, lalu dipakai di kebun sekolah.</p>
+                </div>
+                <div class="card-bottom-row">
+                  <span class="flip-hint">Balik Kartu ↻</span>
+                  <button type="button" class="adopt-btn" data-pilar-idx="3">+ Pilih Aksi</button>
+                </div>
+              </div>
+              <div class="bento-back bg-marigold">
+                <div>
+                  <span class="mono-tag">Rencana pelaksanaan</span>
+                  <h4>Target 2036: Kantin Minim Sisa</h4>
+                  <ul class="back-list">
+                    <li><strong>Fakta:</strong> Gas metana dari sisa makanan menahan panas 28 kali lebih kuat daripada CO₂.</li>
+                    <li><strong>Langkah:</strong> 12 lubang biopori (resapan air) di taman + komposter untuk kebun sayur.</li>
+                  </ul>
+                </div>
+                <div class="card-bottom-row">
+                  <span class="flip-hint">Kembali ↺</span>
+                  <span class="mono-num">+17% kesiapan</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-flip-card" data-category="energi" tabindex="0">
+            <div class="bento-inner">
+              <div class="bento-front bg-cream">
+                <div class="pilar-cover">
+                  <img src="assets/pilar-mobilitas.webp" alt="Pengguna sepeda melintasi jalur sepeda perkotaan" loading="lazy" />
+                  <div class="card-top-row">
+                    <span class="mono-tag">Pilar 4 · Transportasi</span>
+                    <span class="pilar-status-badge" id="pilar-badge-4">Belum dipilih</span>
+                  </div>
+                </div>
+                <div class="pilar-body">
+                  <h3>Jalur Aman Bike-Bus</h3>
+                  <p>Rombongan bersepeda & jalan kaki bersama dari radius 3 km untuk mengurangi macet di gerbang sekolah.</p>
+                </div>
+                <div class="card-bottom-row">
+                  <span class="flip-hint">Balik Kartu ↻</span>
+                  <button type="button" class="adopt-btn" data-pilar-idx="4">+ Pilih Aksi</button>
+                </div>
+              </div>
+              <div class="bento-back bg-ink">
+                <div>
+                  <span class="mono-tag">Rencana pelaksanaan</span>
+                  <h4>Target 2036: Zona Bebas Polusi</h4>
+                  <ul class="back-list">
+                    <li><strong>Fakta:</strong> Transportasi menyumbang lebih dari 27% emisi karbon di kawasan perkotaan.</li>
+                    <li><strong>Langkah:</strong> Rute Bike-Bus tiap Jumat pagi + parkir sepeda beratap panel surya.</li>
+                  </ul>
+                </div>
+                <div class="card-bottom-row">
+                  <span class="flip-hint">Kembali ↺</span>
+                  <span class="mono-num">+17% kesiapan</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-flip-card" data-category="sirkular" tabindex="0">
+            <div class="bento-inner">
+              <div class="bento-front bg-cream">
+                <div class="pilar-cover">
+                  <img src="assets/pilar-air.webp" alt="Tandon penampung air hujan dan taman resapan di lingkungan sekolah" loading="lazy" />
+                  <div class="card-top-row">
+                    <span class="mono-tag">Pilar 5 · Hemat air</span>
+                    <span class="pilar-status-badge" id="pilar-badge-5">Belum dipilih</span>
+                  </div>
+                </div>
+                <div class="pilar-body">
+                  <h3>Panen Air Hujan & Taman Resapan</h3>
+                  <p>Air hujan dari atap ditampung untuk menyiram tanaman, sehingga halaman sekolah tidak tergenang.</p>
+                </div>
+                <div class="card-bottom-row">
+                  <span class="flip-hint">Balik Kartu ↻</span>
+                  <button type="button" class="adopt-btn" data-pilar-idx="5">+ Pilih Aksi</button>
+                </div>
+              </div>
+              <div class="bento-back bg-green">
+                <div>
+                  <span class="mono-tag">Rencana pelaksanaan</span>
+                  <h4>Target 2036: Air Dipakai Ulang</h4>
+                  <ul class="back-list">
+                    <li><strong>Fakta:</strong> Atap 500 m² bisa menampung lebih dari 400.000 liter air hujan per tahun.</li>
+                    <li><strong>Langkah:</strong> Tandon dengan penyaring pasir & arang + sumur resapan di lapangan upacara.</li>
+                  </ul>
+                </div>
+                <div class="card-bottom-row">
+                  <span class="flip-hint">Kembali ↺</span>
+                  <span class="mono-num">+16% kesiapan</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-flip-card" data-category="energi" tabindex="0">
+            <div class="bento-inner">
+              <div class="bento-front bg-cream">
+                <div class="pilar-cover">
+                  <img src="assets/pilar-iot.webp" alt="Sensor kualitas udara dan layar data lingkungan di sekolah" loading="lazy" />
+                  <div class="card-top-row">
+                    <span class="mono-tag">Pilar 6 · Teknologi</span>
+                    <span class="pilar-status-badge" id="pilar-badge-6">Belum dipilih</span>
+                  </div>
+                </div>
+                <div class="pilar-body">
+                  <h3>Sensor Udara & Layar Data Kelas</h3>
+                  <p>Kualitas udara (AQI), suhu ruangan, dan pemakaian listrik kelas dipantau dan ditampilkan di layar digital.</p>
+                </div>
+                <div class="card-bottom-row">
+                  <span class="flip-hint">Balik Kartu ↻</span>
+                  <button type="button" class="adopt-btn" data-pilar-idx="6">+ Pilih Aksi</button>
+                </div>
+              </div>
+              <div class="bento-back bg-terracotta">
+                <div>
+                  <span class="mono-tag">Rencana pelaksanaan</span>
+                  <h4>Target 2036: Sekolah Pintar</h4>
+                  <ul class="back-list">
+                    <li><strong>Fakta:</strong> Menampilkan data langsung terbukti menurunkan pemborosan listrik hingga 18%.</li>
+                    <li><strong>Langkah:</strong> ESP32 (komputer mini) + sensor debu PM2.5 buatan klub robotik/KIR siswa.</li>
+                  </ul>
+                </div>
+                <div class="card-bottom-row">
+                  <span class="flip-hint">Kembali ↺</span>
+                  <span class="mono-num">+16% kesiapan</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="eksplorasi" class="section section-alt compare-section">
+      <div class="container">
+        <div class="compare-feature-grid">
+          <div class="compare-intro-panel">
+            <div class="section-head compare-section-head">
+              <span class="mono-tag">Bandingkan kota</span>
+              <h2>Rasakan Perubahan Kota Kita</h2>
+              <p>Lihat bagaimana kota bergerak dari kondisi 2026 menuju lingkungan yang lebih bersih, hijau, dan nyaman pada 2036.</p>
+            </div>
+            <div class="compare-year-callout" aria-label="Perbandingan tahun 2026 dengan 2036">
+              <span class="compare-year compare-year-before">2026</span>
+              <span class="compare-year-arrow" aria-hidden="true">→</span>
+              <span class="compare-year compare-year-after">2036</span>
+            </div>
+            <div class="scrubber-toolbar compare-toolbar">
+              <div class="scrubber-toolbar-copy">
+                <span class="scrubber-toolbar-kicker">PERBANDINGAN INTERAKTIF</span>
+                <strong>Geser gambar untuk melihat perubahannya</strong>
+                <span id="ba-focus-label" class="ba-focus-label" aria-live="polite">Fokus tampilan: REKA 2036</span>
+              </div>
+              <div class="scrubber-presets" role="group" aria-label="Posisi perbandingan">
+                <button type="button" class="btn-tactile btn-secondary btn-sm" data-snap="10" data-sfx="click">Fokus 2036</button>
+                <button type="button" class="btn-tactile btn-secondary btn-sm" data-snap="50" data-sfx="click">50 / 50</button>
+                <button type="button" class="btn-tactile btn-secondary btn-sm" data-snap="90" data-sfx="click">Fokus 2026</button>
+              </div>
+            </div>
+            <div class="compare-intro-note">
+              
+              <p>Perubahan ditampilkan lewat ilustrasi kota, bukan hanya angka.</p>
+            </div>
+          </div>
+
+          <div class="compare-visual-card">
+            <div class="ba-stage-legend" aria-hidden="true">
+              <span class="ba-legend-before"><i></i> KOTA 2026</span>
+              <span class="ba-legend-instruction">GESER PEGANGAN DI TENGAH</span>
+              <span class="ba-legend-after">KOTA HIJAU 2036 <i></i></span>
+            </div>
+            <div id="ba-container" class="ba-stage" data-focus="2036">
+              <div class="ba-layer ba-after">
+                <img class="ba-scene-image" src="assets/city-2036-scene.webp" alt="Kota 2036 dengan gedung panel surya, pepohonan, kereta listrik, dan jalur sepeda" loading="lazy">
+                <span class="ba-badge ba-badge-right"><i aria-hidden="true">●</i> 2036 · KOTA LEBIH HIJAU</span>
+              </div>
+              <div id="ba-before-wrapper" class="ba-layer ba-before">
+                <img class="ba-scene-image ba-before-image" src="assets/city-2026-scene.webp" alt="Kota 2026 dengan lalu lintas padat, polusi, dan sungai tercemar" loading="lazy">
+                <span class="ba-badge ba-badge-left"><i aria-hidden="true">●</i> 2026 · KONDISI AWAL</span>
+              </div>
+              <div id="ba-handle" class="ba-handle" role="slider" aria-label="Geser perbandingan kondisi kota tahun 2026 dan 2036" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50" tabindex="0">
+                <div class="ba-knob">⇄</div>
+              </div>
+            </div>
+            <div class="compare-visual-foot">
+              <span> Dua ilustrasi, satu tujuan: kota yang lebih baik.</span>
+              <span>2026 <b>↔</b> 2036</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ba-delta-grid">
+          <div class="delta-card">
+            <span class="delta-icon" aria-hidden="true">🌡️</span>
+            <span class="mono-tag">Suhu di sekitar kawasan</span>
+            <strong>34°C → 27°C <em>−7°C</em></strong>
+            <p>Pohon rindang dan atap terang (memantulkan panas) membantu menurunkan suhu kota.</p>
+          </div>
+          <div class="delta-card">
+            <span class="delta-icon" aria-hidden="true">☀️</span>
+            <span class="mono-tag">Energi terbarukan</span>
+            <strong>14% → 100% Terbarukan</strong>
+            <p>Panel surya di atap sekolah membantu memenuhi listrik kelas dan laboratorium.</p>
+          </div>
+          <div class="delta-card">
+            <span class="delta-icon" aria-hidden="true">♻️</span>
+            <span class="mono-tag">Sampah ke TPA</span>
+            <strong>Campur → 95% Terpilah</strong>
+            <p>Bank sampah digital dan kompos kantin mengurangi sampah yang dibuang ke TPA.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="peta-jalan" class="section" data-spine>
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-tag">Peta jalan</span>
+          <h2>Peta Jalan Perubahan & Kuis Iklim</h2>
+          <p>Pelajari tahap-tahap perubahan menuju 2036, lalu uji pemahamanmu lewat kuis singkat 5 pertanyaan.</p>
+        </div>
+
+        <div class="roadmap-quiz-grid">
+          <div class="roadmap-card">
+            <div class="phase-tabs" role="tablist">
+              <button type="button" class="phase-tab active" data-phase="2026" data-sfx="click">Fase 1 · 2026</button>
+              <button type="button" class="phase-tab" data-phase="2030" data-sfx="click">Fase 2 · 2030</button>
+              <button type="button" class="phase-tab" data-phase="2036" data-sfx="click">Fase 3 · 2036</button>
+            </div>
+
+            <div class="phase-content" id="phase-display">
+              <span class="status-pill">Tahap awal: mulai & mengecek</span>
+              <h3>2026: Membangun Kebiasaan & Mengumpulkan Data</h3>
+              <ul class="phase-list">
+                <li><strong>Cek Sampah & Listrik Sekolah:</strong> Mencatat banyaknya plastik kantin dan jam saat listrik kelas paling banyak dipakai.</li>
+                <li><strong>Gerakan Bawa Tumbler:</strong> Mengurangi 70% sampah kemasan minuman sekali pakai di sekolah.</li>
+                <li><strong>Mulai Bank Sampah QR:</strong> Poin dari sampah yang didaur ulang bisa ditabung di koperasi siswa.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="quiz-card">
+            <div class="card-header-bar">
+              <span class="mono-tag">Kuis singkat, 5 soal</span>
+              <span id="quiz-progress-pill" class="status-pill">Soal 1 dari 5</span>
+            </div>
+
+            <div id="quiz-body">
+              <h3 id="quiz-question" class="quiz-q">Mengapa sisa makanan yang menumpuk di TPA berbahaya bagi iklim?</h3>
+              <div id="quiz-options" class="quiz-options">
+                <button type="button" class="quiz-opt-btn" data-opt="0">A. Menghasilkan gas metana (CH₄) yang menahan panas 28 kali lebih kuat dari CO₂</button>
+                <button type="button" class="quiz-opt-btn" data-opt="1">B. Membuat air hujan berubah menjadi asam sulfat</button>
+                <button type="button" class="quiz-opt-btn" data-opt="2">C. Menghambat sinyal seluler di kota</button>
+              </div>
+              <p id="quiz-feedback" class="quiz-feedback"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="komitmen" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-tag">Paspor aksi</span>
+          <h2>Cetak Paspor Aksi REKA Milikmu</h2>
+          <p>Isi namamu, pilih peran, dan pilih warna kartu. Lalu <strong>tekan & tahan tombol selama 1,5 detik</strong> untuk mengunci komitmenmu dan mengunduh kartu <code>.PNG</code> berisi kode QR yang bisa discan kamera HP.</p>
+        </div>
+
+        <div class="commit-grid">
+          <div class="commit-form-card">
+            <div class="form-row-2">
+              <div>
+                <label class="field-label" for="user-name-input">Nama Pelajar / Tim</label>
+                <input type="text" id="user-name-input" class="tactile-input" placeholder="Contoh: Raka Pratama" maxlength="24" />
+              </div>
+              <div>
+                <label class="field-label" for="user-school-input">Asal Sekolah</label>
+                <input type="text" id="user-school-input" class="tactile-input" placeholder="Contoh: SMAN 1 Nusantara" maxlength="26" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div>
+                <label class="field-label" for="user-role-select">Lencana Peran</label>
+                <select id="user-role-select" class="tactile-input">
+                  <option value=" PELOPOR ENERGI SURYA"> Pelopor Energi Surya</option>
+                  <option value=" AHLI DAUR ULANG"> Ahli Daur Ulang</option>
+                  <option value=" PENGGERAK TRANSPORTASI"> Penggerak Transportasi</option>
+                  <option value=" PENJAGA LINGKUNGAN"> Penjaga Lingkungan</option>
+                </select>
+              </div>
+              <div>
+                <span class="field-label">Tema Warna Kartu</span>
+                <div class="theme-dots" id="card-theme-picker">
+                  <button type="button" class="theme-dot active" data-theme="emerald" style="background:#1B6B3A;" title="Hijau Zamrud"></button>
+                  <button type="button" class="theme-dot" data-theme="terracotta" style="background:#C84B31;" title="Merah Bata"></button>
+                  <button type="button" class="theme-dot" data-theme="obsidian" style="background:#081838;" title="Biru Tua"></button>
+                </div>
+              </div>
+            </div>
+
+            <span class="field-label field-label-row">Pilih Aksi Harianmu (Maks. 3) <em class="habit-counter" id="habit-counter" aria-live="polite">3/3 dipilih</em></span>
+            <div class="habit-options">
+              <label class="habit-pill">
+                <input type="checkbox" class="habit-check" value="Bawa Tumbler & Kotak Bekal" checked />
+                <span> Bawa Tumbler & Bekal</span>
+              </label>
+              <label class="habit-pill">
+                <input type="checkbox" class="habit-check" value="Hemat Listrik & Cabut Charger" checked />
+                <span> Hemat Listrik & Gadget</span>
+              </label>
+              <label class="habit-pill">
+                <input type="checkbox" class="habit-check" value="Pilah Sampah Kertas & Plastik" checked />
+                <span> Pilah Sampah Teratur</span>
+              </label>
+              <label class="habit-pill">
+                <input type="checkbox" class="habit-check" value="Jalan Kaki / Sepeda Jarak Dekat" />
+                <span> Jalan Kaki / Bersepeda</span>
+              </label>
+            </div>
+
+            <button type="button" id="hold-commit-btn" class="btn-hold-tactile" aria-label="Tekan dan tahan untuk mengunci komitmen">
+              <span id="hold-fill" class="hold-fill"></span>
+              <span id="hold-text" class="hold-text">Tekan dan tahan 1,5 detik untuk mengunci</span>
+            </button>
+          </div>
+
+          <div class="canvas-preview-card">
+            <div class="pass-stage" id="pass-stage"><div class="pass-card">
+              <canvas id="action-canvas" width="1200" height="760" class="action-canvas" role="img" aria-label="Pratinjau Paspor Aksi REKA lengkap dengan kode QR"></canvas>
+              <span class="pass-sheen" aria-hidden="true"></span>
+            </div></div>
+            <div class="canvas-actions">
+              <button type="button" id="download-card-btn" class="btn-tactile btn-primary btn-magnetic" data-sfx="click">
+                ⬇ Unduh Kartu Aksi (.PNG)
+              </button>
+              <button type="button" id="share-card-btn" class="btn-tactile btn-secondary">Bagikan</button>
+            </div>
+            <p class="canvas-zoom-hint">Ketuk kartu untuk memperbesar</p>
+            <p class="qr-hint"> QR di kartu bisa discan kamera HP untuk menampilkan data paspor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="metodologi" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-tag">Metodologi</span>
+          <h2>Dari Mana Angka-Angka Ini Berasal?</h2>
+          <p>Biar tidak sekadar tampilan, ini cara REKA menghitung dan apa batasannya.</p>
+        </div>
+        <div class="method-grid">
+          <article class="method-card">
+            <h3>Masalah yang dijawab</h3>
+            <p>Kebiasaan harian seperti membawa botol sendiri, mematikan listrik, atau memilah sampah sering terasa terlalu kecil untuk berarti. REKA membuat dampaknya kelihatan: dari satu siswa, satu sekolah, sampai gambaran kota tahun 2036.</p>
+            <p><strong>Istilah singkat.</strong> <strong>Emisi</strong>: gas (seperti CO₂) yang dilepas ke udara. <strong>Metana</strong>: gas dari sampah yang membusuk, menahan panas jauh lebih kuat daripada CO₂. <strong>Energi terbarukan</strong>: energi dari sumber yang tidak habis, seperti matahari, air, dan angin. <strong>Ekonomi sirkular</strong>: barang dipakai ulang dan didaur ulang, bukan sekali pakai lalu dibuang. <strong>Emisi nol (net-zero)</strong>: gas yang dilepas sama banyak dengan yang diserap kembali. <strong>TPA</strong>: tempat sampah dikumpulkan di akhir. <strong>AQI</strong>: angka kualitas udara, makin kecil makin bersih. <strong>Kompos</strong>: pupuk alami dari sisa makanan dan daun. <strong>kWp</strong>: daya puncak panel surya (3 kWp = 3 kilowatt).</p>
+          </article>
+          <article class="method-card">
+            <h3>Cara menghitung</h3>
+            <p>Tiap slider bernilai 1 sampai 4 (makin besar, makin ramah lingkungan). CO₂ yang dihemat per tahun (dalam kg) = (transportasi − 1) × 190 + (plastik − 1) × 35 + (energi − 1) × 165 + (makanan − 1) × 85. Di mode 2036, hasilnya dikali 1,35 karena teknologinya dianggap lebih bersih. Skor = (jumlah nilai keempat slider − 4) ÷ 12 × 100; di mode 2036 skornya dikali 1,12 (maksimal 100).</p>
+            <p>Contoh: semua slider di nilai 4 pada mode 2036 → (570 + 105 + 495 + 255) × 1,35 ≈ 1.924 kg CO₂ per tahun.</p>
+            <p>Kalkulator sekolah memakai tarif listrik rata-rata Rp 1.445 per kWh (kilowatt-jam, satuan listrik di tagihan PLN) dan anggapan bahwa 1 pohon dewasa menyerap sekitar 22 kg CO₂ per tahun. Untuk luas hutan, 1 pohon dianggap memakai sekitar 10 m².</p>
+          </article>
+          <article class="method-card">
+            <h3>Batasan & rujukan</h3>
+            <p>Rumus di atas sengaja dibuat sederhana untuk belajar dan bukan hasil pengukuran resmi. Angka pembanding (seberapa kuat metana menahan panas, banyaknya sinar matahari di Indonesia, dan tarif listrik) mengacu pada sumber umum, misalnya IPCC (panel ilmuwan iklim dunia) dan Kementerian ESDM (kementerian yang mengurus energi).</p>
+            <p>Sejalan dengan SDGs (17 tujuan pembangunan berkelanjutan dari PBB) nomor 7 (energi bersih), 11 (kota yang nyaman), 12 (konsumsi bertanggung jawab), dan 13 (penanganan perubahan iklim).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <img class="footer-logo" src="assets/logo-reka.png" alt="REKA" width="120" height="68" />
+        <strong>REKA</strong> — Inovasi untuk Hari Esok yang Lebih Baik
+        <p class="footer-note">Sejalan dengan SDGs 7, 11, 12 &amp; 13. Angka dampak hanyalah perkiraan untuk belajar, dari asumsi sederhana, bukan hasil pengukuran resmi.</p>
+        <p class="footer-note">Simulasi Lingkungan, Kalkulator Dampak Sekolah, & Paspor Aksi Pelajar (2026 → 2036).</p>
+      </div>
+      <div class="footer-actions">
+        <a href="#metodologi" class="btn-tactile btn-secondary" data-sfx="click">Metodologi</a>
+        <a href="#hero" class="btn-tactile btn-secondary" data-sfx="click">Kembali ke Atas ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="shared/audio.js"></script>
+
+  <script src="01-navbar/navbar.js"></script>
+  <script src="02-hero/hero.js"></script>
+  <script src="03-simulator/simulator.js"></script>
+  <script src="04-bandingkan-kota/scrubber.js"></script>
+  <script src="05-kalkulator-sekolah/skala.js"></script>
+  <script src="06-pilar-aksi/pilar.js"></script>
+  <script src="07-peta-jalan/roadmap.js"></script>
+  <script src="shared/qr.js"></script>
+  <script src="shared/logo-data.js"></script>
+  <script src="08-kartu-komitmen/komitmen.js"></script>
+
+  <script src="shared/magnetic.js"></script>
+  <script src="shared/polish.js"></script>
+</body>
+</html>
